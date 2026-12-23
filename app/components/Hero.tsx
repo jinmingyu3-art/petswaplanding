@@ -27,15 +27,22 @@ export default function HeroFull() {
             </h1>
             <p className="mt-4rounded-xl font-semibold p-4 text-lg text-white">
               Joining is free. You’ll get starter and referral points, and if
-              you run low, you can earn more by helping others or simply buy
-              them.
+              you run low, you can earn more by helping other pet parents.
             </p>
-            <div className="mt-6 flex justify-center gap-4">
+            <div className="mt-6 flex flex-wrap justify-center gap-4">
               <a
-                href="#waitlist"
+                href="https://play.google.com/store/apps/details?id=com.thepetswap.app"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="rounded-xl bg-brand px-5 py-3 font-semibold text-white shadow-soft hover:brightness-95"
               >
-                Join the app waitlist
+                Get it on Google Play
+              </a>
+              <a
+                href="#waitlist"
+                className="rounded-xl bg-[#eaf5f0] px-5 py-3 font-semibold text-brand shadow-soft hover:brightness-95"
+              >
+                Join the iPhone waitlist
               </a>
               <a
                 href="#how-it-works"
