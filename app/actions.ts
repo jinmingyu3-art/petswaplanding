@@ -112,7 +112,7 @@ export async function joinWaitlist(
   */
   if (parsed.data.hp) {
     console.warn("waitlist: hidden field filled, not saved", { length: parsed.data.hp.length });
-    return { ok: true, message: "You\u2019re on the list! We\u2019ll email you when your city goes live." };
+    return { ok: true, message: "You\u2019re on the list! We\u2019ll email you when ThePetSwap is on iPhone." };
   }
 
   try {
@@ -132,7 +132,7 @@ export async function joinWaitlist(
       console.info("waitlist: already on the list");
       return {
         ok: false,
-        message: "That email is already on the waitlist.",
+        message: "That email is already on the list.",
         fieldErrors: { email: "This email is already registered." },
       };
     }
@@ -152,7 +152,7 @@ export async function joinWaitlist(
     console.info("waitlist: added");
     return {
       ok: true,
-      message: "You’re on the list! We’ll email you when your city goes live.",
+      message: "You’re on the list! We’ll email you when ThePetSwap is on iPhone.",
     };
   } catch (e: unknown) {
     // Logged, because the message below cannot say why.

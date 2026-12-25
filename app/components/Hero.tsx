@@ -23,11 +23,12 @@ export default function HeroFull() {
         <div className="flex mt-10 flex-col items-center">
           <div className="max-w-2xl px-4">
             <h1 className="text-4xl font-bold text-white md:text-6xl">
-              Swap care, not cash
+              Pet care from a neighbor. No cash needed.
             </h1>
-            <p className="mt-4rounded-xl font-semibold p-4 text-lg text-white">
-              Joining is free. You’ll get starter and referral points, and if
-              you run low, you can earn more by helping other pet parents.
+            <p className="mt-4 rounded-xl font-semibold p-4 text-lg text-white">
+              ThePetSwap is a free app for neighbors. You earn points when you
+              walk, visit, board or sit for a neighbor&rsquo;s pet. You spend
+              points when a neighbor cares for yours. No cash changes hands.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-4">
               <a
@@ -36,13 +37,7 @@ export default function HeroFull() {
                 rel="noopener noreferrer"
                 className="rounded-xl bg-brand px-5 py-3 font-semibold text-white shadow-soft hover:brightness-95"
               >
-                Get it on Google Play
-              </a>
-              <a
-                href="#waitlist"
-                className="rounded-xl bg-[#eaf5f0] px-5 py-3 font-semibold text-brand shadow-soft hover:brightness-95"
-              >
-                Join the iPhone waitlist
+                Download the free Android app
               </a>
               <a
                 href="#how-it-works"
@@ -51,6 +46,13 @@ export default function HeroFull() {
                 How it works
               </a>
             </div>
+            <p className="mt-3 text-sm text-white">
+              Free on Google Play. No card needed.
+            </p>
+            <p className="mt-6 text-white">
+              Started as a Nextdoor community of more than 1,000 pet owners in
+              Los Angeles.
+            </p>
           </div>
         </div>
         {/* <Image

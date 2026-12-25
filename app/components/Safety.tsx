@@ -1,13 +1,12 @@
 export default function Safety() {
   const items = [
     {
-      main: "Verified members — every member completes an ID check",
+      main: "Members can verify their ID and address in the app. Look for the verified mark on a profile.",
     },
     {
       main: "Healthy pets only — vaccination records must be uploaded before your first swap",
       sub: ["Dogs: Rabies + DHPP", "Cats: Rabies + FVRCP"],
     },
-    { main: "Optional insurance — add extra peace of mind to any swap" },
     { main: "Build connections — meet-and-greets encouraged before sitting" },
     {
       main: "Clarity & care — simple checklists for house rules and pet routines",

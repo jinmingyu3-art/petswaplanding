@@ -9,16 +9,8 @@ export default function FAQ() {
       a: "We’re rolling out across major US cities. Join the waitlist with your city and we’ll match you locally as groups go live.",
     },
     {
-      q: "Do I really get 500 points?",
-      a: "Yes—if you’re among the first 1,000 on the waitlist. Points are credited at launch after ID verification. One bonus per person.",
-    },
-    {
       q: "How do points work?",
       a: "Earn points by hosting or doing walks. Spend points when you need care. Track your balance in your profile.",
-    },
-    {
-      q: "Is insurance required?",
-      a: "It’s optional—add it per swap for extra peace of mind.",
     },
     {
       q: "Is it only dogs?",
