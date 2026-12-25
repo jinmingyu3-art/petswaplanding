@@ -2,12 +2,14 @@ export default function AnnouncementBar() {
   return (
     <div className="bg-brand text-white">
       <div className="max-w-content mx-auto flex items-center justify-center gap-4 px-4 py-2">
-        <span>Early birds: First 1,000 on the app waitlist get 500 points.</span>
+        <span>ThePetSwap is live on Android.</span>
         <a
-          href="#waitlist"
+          href="https://play.google.com/store/apps/details?id=com.thepetswap.app"
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-block rounded-xl bg-[#eaf5f0] px-4 py-2 font-semibold text-brand shadow-soft hover:brightness-95"
         >
-          Join
+          Get the app
         </a>
       </div>
     </div>

@@ -31,7 +31,7 @@ function SubmitButton() {
       onClick={() => fbqTrack('Lead', { value: 0, currency: 'USD' })}
       className="rounded-xl bg-brand px-5 py-3 font-semibold text-white shadow-soft hover:brightness-95 disabled:opacity-60"
     >
-      {pending ? "Joining…" : "Join the app waitlist"}
+      {pending ? "Sending…" : "Notify Me"}
     </button>
   );
 }
@@ -55,10 +55,10 @@ export default function WaitlistForm() {
       <div className="mx-auto grid max-w-content gap-8 px-4 md:grid-cols-2">
         {/* Left: form */}
         <div>
-          <h2 className="text-3xl font-bold">Join PetSwap Early</h2>
+          <h2 className="text-3xl font-bold">Coming soon to the App Store</h2>
           <p className="mt-2 text-muted">
-            <strong>Early-bird bonus:</strong> The first 1,000 people on the app
-            waitlist get <strong>500 points</strong> at launch.
+            Leave your email and we will let you know as soon as ThePetSwap is
+            available on iPhone.
           </p>
 
           <form action={formAction} className="mt-6 grid max-w-lg gap-4">
@@ -247,8 +247,8 @@ export default function WaitlistForm() {
             )}
 
             <small className="mt-1 block text-xs text-muted">
-              Offer limited to first 1,000 valid signups. Points credited at
-              launch after ID verification. One per person. No cash value.
+              This email signup is for launch news only. It does not create an
+              account and does not earn points.
             </small>
           </form>
         </div>
