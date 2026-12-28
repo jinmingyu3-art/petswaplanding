@@ -1,5 +1,6 @@
 "use server";
 
+import { headers } from "next/headers";
 import { z } from "zod";
 
 /*
@@ -45,24 +46,9 @@ export type ActionState = {
   fieldErrors?: Record<string, string>; // keyed by field name
 };
 
-const Waitlist = z.object({
-  name: z.string().trim().min(2, "Please enter your full name.").max(200, "Please use 200 characters or fewer."),
+const IphoneNotice = z.object({
   email: z.email("Please enter a valid email.").max(254, "Please enter a valid email."),
-  city: z.string().max(100, "Please use 100 characters or fewer.").optional().nullable(),
-  state: z.string().max(2, "Use 2-letter state code.").regex(/^([A-Z]{2})?$/, "Use 2-letter state code."),
-  zip: z.string().max(10, "Please enter a valid ZIP code.").optional().nullable(),
-  petType: z.enum(["Dog", "Cat", "Other"], { message: "Choose a pet type." }),
-  other: z.string().max(100).optional().nullable(),
-  referral: z.string().max(200, "Please use 200 characters or fewer.").optional().nullable(),
-  hp: z.string().optional(),
-}).superRefine((data, ctx) => {
-  if (data.petType === "Other" && !data.other) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      path: ["other"],
-      message: "Please specify your pet type.",
-    });
-  }
+  zip: z.string().trim().regex(/^\d{5}$/, "Please enter a 5-digit ZIP code."),
 });
 
 function toFieldErrors(err: z.ZodError): Record<string, string> {
@@ -74,92 +60,58 @@ function toFieldErrors(err: z.ZodError): Record<string, string> {
   return out;
 }
 
-export async function joinWaitlist(
-  _: ActionState,
-  formData: FormData
-): Promise<ActionState> {
-   // Normalize inputs
-  const rawEmail = String(formData.get("email") || "");
-  const normalizedEmail = rawEmail.trim().toLowerCase(); // ← key line
+const ON_THE_LIST = "We will email you the moment ThePetSwap opens for iPhone.";
 
-  // read form
-  const data = {
-    name: formData.get("name"),
-    email: normalizedEmail,
-    city: formData.get("city"),
-    state: String(formData.get("state") || "").toUpperCase(),
-    zip: formData.get("zip"),
-    petType: formData.get("petType"),
-    other: formData.get("other"),
-    referral: formData.get("referral") || null,
-    hp: String(formData.get("pswp_leave_empty") || ""),
-  };
+/**
+ * "Notify Me for iPhone": an email and a ZIP, added to the waitlist.
+ *
+ * join_waitlist refuses a signup with no name, and this form does not ask for
+ * one, so the email stands in for it. The referral says which form it was,
+ * because "One email at launch. Nothing else." is what these people agreed to.
+ */
+export async function notifyForIphone(_: ActionState, formData: FormData): Promise<ActionState> {
+  const parsed = IphoneNotice.safeParse({
+    email: String(formData.get("email") || "").trim().toLowerCase(),
+    zip: String(formData.get("zip") || ""),
+  });
+  if (!parsed.success) return { ok: false, fieldErrors: toFieldErrors(parsed.error) };
 
-  const parsed = Waitlist.safeParse(data);
-
-  if (!parsed.success) {
-    return {
-      ok: false,
-      message: "Please fix the highlighted fields and try again.",
-      fieldErrors: toFieldErrors(parsed.error),
-    };
-  }
-  // bot: silently accept
   /*
     Filled in by a bot, which is told it worked and saved nowhere. Logged, so
     a run of these is visible in Vercel's logs rather than looking like a
     quiet day (#225).
   */
-  if (parsed.data.hp) {
-    console.warn("waitlist: hidden field filled, not saved", { length: parsed.data.hp.length });
-    return { ok: true, message: "You\u2019re on the list! We\u2019ll email you when ThePetSwap is on iPhone." };
+  const hidden = String(formData.get("pswp_leave_empty") || "");
+  if (hidden) {
+    console.warn("waitlist: hidden field filled, not saved", { length: hidden.length });
+    return { ok: true, message: ON_THE_LIST };
   }
 
   try {
-    const userAgent = (formData.get("userAgent") as string) || null;
+    const { email, zip } = parsed.data;
     const answer = await callJoinWaitlist({
-      signup_name: parsed.data.name,
-      signup_email: parsed.data.email,
-      signup_city: parsed.data.city ?? null,
-      signup_state: parsed.data.state || null,
-      signup_zip: parsed.data.zip ?? null,
-      signup_pet_type: parsed.data.petType === "Other" ? parsed.data.other ?? null : parsed.data.petType,
-      signup_referral: parsed.data.referral ?? null,
-      signup_user_agent: userAgent,
+      signup_name: email.slice(0, 200),
+      signup_email: email,
+      signup_zip: zip,
+      signup_referral: "Notify me for iPhone",
+      signup_user_agent: (await headers()).get("user-agent"),
     });
-
-    if (answer === "already_on_list") {
-      console.info("waitlist: already on the list");
-      return {
-        ok: false,
-        message: "That email is already on the list.",
-        fieldErrors: { email: "This email is already registered." },
-      };
-    }
-
-    // The database checks the same things zod does, so this is a field zod
-    // let through and the database did not, such as a malformed address.
-    if (answer === "invalid") {
-      console.info("waitlist: refused by the database as invalid");
-      return {
-        ok: false,
-        message: "Please fix the highlighted fields and try again.",
-      };
-    }
 
     // One line per saved signup and per refusal, so Vercel's logs show the
     // form working on a day nobody signs up as clearly as on a busy one (#225).
+    if (answer === "invalid") {
+      console.info("waitlist: refused by the database as invalid");
+      return { ok: false, fieldErrors: { email: "Please enter a valid email." } };
+    }
+    if (answer === "already_on_list") {
+      console.info("waitlist: already on the list");
+      return { ok: true, message: `You were already signed up. ${ON_THE_LIST}` };
+    }
     console.info("waitlist: added");
-    return {
-      ok: true,
-      message: "You’re on the list! We’ll email you when ThePetSwap is on iPhone.",
-    };
+    return { ok: true, message: ON_THE_LIST };
   } catch (e: unknown) {
     // Logged, because the message below cannot say why.
-    console.error("joinWaitlist", e instanceof Error ? e.message : e);
-    return {
-      ok: false,
-      message: "We couldn’t save your signup right now. Please try again.",
-    };
+    console.error("notifyForIphone", e instanceof Error ? e.message : e);
+    return { ok: false, message: "We couldn\u2019t save your signup right now. Please try again." };
   }
 }
