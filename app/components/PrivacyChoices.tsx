@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { stopAnalytics } from "./siteAnalytics";
 import { hasOptedOut, optOut, sendsGlobalPrivacyControl } from "./privacyChoice";
 
 /*
-  "Your Privacy Choices": turns off the Meta Pixel for this browser and
-  remembers it (petswap-community#50).
+  "Your Privacy Choices": turns off the Meta Pixel and Google Analytics for
+  this browser and remembers it (petswap-community#50, #200).
 */
 export default function PrivacyChoices() {
   const [state, setState] = useState<"unknown" | "tracking" | "off">("unknown");
@@ -16,6 +17,7 @@ export default function PrivacyChoices() {
   const onClick = () => {
     if (state === "tracking") {
       optOut();
+      stopAnalytics();
       window.location.reload();
       return;
     }

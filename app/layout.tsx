@@ -3,6 +3,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import MetaPixel from "./components/MetaPixel";
+import Analytics from "./components/Analytics";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -224,7 +225,7 @@ export default function RootLayout({
         />
       </head><meta name="facebook-domain-verification" content="itjfp5rgjzyy11j8j3mioevm30gjkj" />
       <body className={`${inter.className} bg-bg text-ink antialiased`}>
-        <MetaPixel /> {children}
+        <MetaPixel /> <Analytics /> {children}
       </body>
     </html>
   );
