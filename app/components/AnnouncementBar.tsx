@@ -2,7 +2,7 @@ export default function AnnouncementBar() {
   return (
     <div className="bg-brand text-white">
       <div className="max-w-content mx-auto flex items-center justify-center gap-4 px-4 py-2">
-        <span>ThePetSwap is live on Android.</span>
+        <span>Get 300 welcome points when you verify your ID and address.</span>
         <a
           href="https://play.google.com/store/apps/details?id=com.thepetswap.app"
           target="_blank"
