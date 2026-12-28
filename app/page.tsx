@@ -7,14 +7,12 @@ import Safety from "@/components/Safety";
 import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
-import SocialProof from "./components/SocialProof";
 
 export default function Page() {
   return (
     <main className="bg-bg text-ink font-sans">
       <AnnouncementBar />
       <Hero />
-      <SocialProof />
       <WaitlistForm />
       <HowItWorks />
       <Community />

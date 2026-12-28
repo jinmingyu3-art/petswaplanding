@@ -4,15 +4,15 @@ export default function Safety() {
       main: "Members can verify their ID and address in the app. Look for the verified mark on a profile.",
     },
     {
-      main: "Healthy pets only — vaccination records must be uploaded before your first swap",
+      main: "Healthy pets only. You need to say whether your pet’s vaccinations are up to date. Uploading the records is optional.",
       sub: ["Dogs: Rabies + DHPP", "Cats: Rabies + FVRCP"],
     },
-    { main: "Build connections — meet-and-greets encouraged before sitting" },
+    { main: "Build connections. Meet-and-greets are encouraged before sitting." },
     {
-      main: "Clarity & care — simple checklists for house rules and pet routines",
+      main: "Clarity and care. Simple checklists for house rules and pet routines.",
     },
     {
-      main: "Trusted community — ratings, reviews, and accountability after every swap",
+      main: "Trusted community. Ratings, reviews, and accountability after every swap.",
     },
   ];
 

@@ -5,8 +5,8 @@ export default function FAQ() {
       a: "Yes, our Nextdoor group has 1,000+ members and counting.",
     },
     {
-      q: "Where do you launch?",
-      a: "We’re rolling out across major US cities. Join the waitlist with your city and we’ll match you locally as groups go live.",
+      q: "Where can I join?",
+      a: "You’re welcome to join ThePetSwap wherever you live. Some neighborhoods have more pet parents than others, and you can invite your neighbors to join, too.",
     },
     {
       q: "How do points work?",
