@@ -13,6 +13,10 @@ export default function FAQ() {
       a: "Earn points by hosting or doing walks. Spend points when you need care. Track your balance in your profile.",
     },
     {
+      q: "Do I get points for joining?",
+      a: "Get 300 welcome points when you verify your ID and address. If you were one of the first 1,000 on our waitlist, you get the 500 points we promised you in total.",
+    },
+    {
       q: "Is it only dogs?",
       a: "Dogs and cats to start.",
     },
