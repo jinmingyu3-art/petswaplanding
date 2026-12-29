@@ -41,12 +41,23 @@ function MetaPixelRouteTracker() {
   return null;
 }
 
+/*
+  Pages whose address is about one person. The Pixel reports the whole address
+  of every page it runs on, and the link in a reminder email carries the
+  member's id and a signature that turns their reminders off
+  (petswap-community#257). So it is never loaded there. That page also hides
+  its address from the next one, which would report it as the referrer.
+*/
+const NEVER_ON = ["/unsubscribe"];
+
 export default function MetaPixel() {
   // Decided in the browser after it loads, because the server cannot see GPC
   // or the visitor's choice. Nothing loads until then.
   const [allowed, setAllowed] = useState(false);
   useEffect(() => setAllowed(trackingAllowed()), []);
+  const pathname = usePathname();
   if (!PIXEL_ID || !allowed) return null;
+  if (NEVER_ON.some((page) => pathname === page || pathname.startsWith(`${page}/`))) return null;
 
   return (
     <>

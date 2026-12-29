@@ -15,6 +15,8 @@ import UnsubscribeForm from "./UnsubscribeForm";
 export const metadata: Metadata = {
   title: "Email reminders | ThePetSwap",
   robots: { index: false, follow: false },
+  // The address names a member, so the next page is told only which site it was.
+  referrer: "strict-origin",
 };
 
 type Search = Promise<{ [key: string]: string | string[] | undefined }>;
