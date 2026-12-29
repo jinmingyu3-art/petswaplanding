@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 const GROUPS: [name: string, href: string][] = [
-  ["Nextdoor", "https://nextdoor.com/g/2reim8hzi"],
+  ["Nextdoor", "https://nextdoor.com/g/2reihzi/"],
   ["Los Angeles", "https://www.facebook.com/groups/1357795395706714"],
   ["Hawaii", "https://www.facebook.com/groups/1433651681628988"],
   ["San Diego", "https://www.facebook.com/groups/768524882978657"],
@@ -239,7 +239,7 @@ export default function Page() {
             )}
             <div className="comm-text">
               <h2>Built by neighbors. Growing together.</h2>
-              <p>More than 5,100 pet owners have already joined this new way of pet care.</p>
+              <p>5,100+ memberships across our Facebook and Nextdoor communities.</p>
               <div className="comm-groups">
                 <p className="comm-groups-label">Join your local group</p>
                 <div className="comm-pills">
