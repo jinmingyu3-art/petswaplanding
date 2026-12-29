@@ -134,14 +134,18 @@ export default function Page() {
             <div className="ex-row">
               <div className="ex-card ex-1">
                 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg>
-                <div className="n">3 NIGHTS</div>
-                <div className="t">Of boarding</div>
+                <div className="ex-kicker" aria-hidden="true">&nbsp;</div>
+                <div className="ex-num">3</div>
+                <div className="ex-label">NIGHTS</div>
+                <div className="ex-sub">Of boarding</div>
               </div>
               <div className="ex-or" aria-hidden="true">OR</div>
               <div className="ex-card ex-2">
                 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="2.6"/><circle cx="16.5" cy="7.5" r="2.6"/><circle cx="4.8" cy="12.8" r="2.2"/><circle cx="19.2" cy="12.8" r="2.2"/><path d="M12 11.5c2.6 0 4.8 2.3 4.8 4.7 0 1.6-1.2 2.6-2.7 2.6-0.8 0-1.3-.3-2.1-.3s-1.3.3-2.1.3c-1.5 0-2.7-1-2.7-2.6 0-2.4 2.2-4.7 4.8-4.7Z"/></svg>
-                <div className="n">UP TO 15 WALKS</div>
-                <div className="t">Of dog walking</div>
+                <div className="ex-kicker">Up to</div>
+                <div className="ex-num">15</div>
+                <div className="ex-label">WALKS</div>
+                <div className="ex-sub">Of dog walking</div>
               </div>
             </div>
             <p className="points-fine">Examples are approximate. Points needed can vary with the pet, the kind of care and how long the care lasts.</p>

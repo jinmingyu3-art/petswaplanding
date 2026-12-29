@@ -139,10 +139,13 @@
   @media (prefers-reduced-motion: reduce){
     .ex-card,.ex-or{opacity:1 !important;transform:none !important;transition:none !important}
   }
-  .ex-card svg{margin:0 auto 10px;color:var(--green-soft)}
-  .ex-card .n{font-family:"Ibrand",sans-serif;font-weight:700;font-size:1.9rem;line-height:1.1;color:var(--green-deep)}
-  @media (prefers-color-scheme: dark){ .ex-card .n{color:var(--ivory)} }
-  .ex-card .t{color:var(--ink-soft);font-size:1rem;margin-top:2px}
+  .ex-card{display:flex;flex-direction:column;align-items:center}
+  .ex-card svg{margin:0 auto 10px;color:var(--green-soft);flex:none}
+  .ex-kicker{font-size:.92rem;font-weight:600;color:var(--ink-soft);line-height:1.2;min-height:1.104rem;margin:0 0 4px;text-align:center}
+  .ex-num{font-family:"Ibrand",sans-serif;font-weight:700;font-size:2.5rem;line-height:1;color:var(--green-deep);text-align:center}
+  .ex-label{font-family:"Ibrand",sans-serif;font-weight:700;font-size:1.35rem;line-height:1.15;letter-spacing:.05em;color:var(--green-deep);margin-top:3px;text-align:center}
+  .ex-sub{color:var(--ink-soft);font-size:1rem;line-height:1.55;margin-top:6px;text-align:center}
+  @media (prefers-color-scheme: dark){ .ex-num,.ex-label{color:var(--ivory)} }
   .ex-or{
     align-self:center;width:44px;height:44px;border-radius:50%;flex:none;
     background:var(--green);color:#fff;font-family:"Ibrand",sans-serif;font-weight:700;
