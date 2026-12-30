@@ -8,8 +8,8 @@ export default function Community() {
           <p className="mt-3">
             We already run an active{" "}
             <strong>Nextdoor group with 1,000+ members</strong>. Swaps, walks,
-            and meet-ups happen every week. Join the app waitlist to get matched in
-            your city.
+            and meet-ups happen every week. Download the free Android app to find
+            neighbors near you.
           </p>
           <p className="mt-4">
             <a
@@ -31,7 +31,7 @@ export default function Community() {
             who will care for our pet? Boarding was pricey, sitters also costly.
             Then I realized so many pet owners face the same problem. What if we
             simply helped each other?
-            That’s how ThePetSwap was born — not just an app, but a community
+            That’s how ThePetSwap was born. It’s not just an app. It’s a community
             built on trust, kindness, and the love we all share for our furry
             family.
           </p>

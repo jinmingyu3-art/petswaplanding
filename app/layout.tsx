@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | PetSwap",
   },
   description:
-    "Join The PetSwap community – a peer-to-peer pet care exchange where pet owners help each other. Find trusted, verified sitters near you and stop paying for pet sitting.",
+    "ThePetSwap is a free app where neighbors care for each other's pets. Earn points when you help, and spend them when you need care. No cash changes hands.",
   keywords: [
     "pet swap",
     "The PetSwap",
@@ -46,7 +46,6 @@ export const metadata: Metadata = {
     "safe pet swap app",
     "verified pet sitters near me",
     "verified pet boarders near me",
-    "PetSwap waitlist",
     "ThePetSwap.com",
     "StopPayingStartSwapping",
     "pet care exchange",
@@ -125,7 +124,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "PetSwap – Swap Care, Not Cash",
     description:
-      "Find trusted, verified pet sitters near you. Join a safe pet care exchange where pet owners help each other. Free and community-driven.",
+      "A free app where neighbors care for each other's pets. Earn points when you help, and spend them when you need care.",
     url: "https://thepetswap.com",
     siteName: "ThePetSwap",
     images: [
@@ -143,7 +142,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "PetSwap – Free, Trusted Pet Care Exchange",
     description:
-      "Join the Los Angeles pet community where pet owners swap care, not cash. Verified sitters. Safe and local.",
+      "A free app where neighbors care for each other's pets. Swap care, not cash.",
     images: ["/images/og-image.png"],
   },
   icons: {

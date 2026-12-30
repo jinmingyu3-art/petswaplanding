@@ -5,20 +5,12 @@ export default function FAQ() {
       a: "Yes, our Nextdoor group has 1,000+ members and counting.",
     },
     {
-      q: "Where do you launch?",
-      a: "We’re rolling out across major US cities. Join the waitlist with your city and we’ll match you locally as groups go live.",
-    },
-    {
-      q: "Do I really get 500 points?",
-      a: "Yes—if you’re among the first 1,000 on the waitlist. Points are credited at launch after ID verification. One bonus per person.",
+      q: "Where can I join?",
+      a: "You’re welcome to join ThePetSwap wherever you live. Some neighborhoods have more pet parents than others, and you can invite your neighbors to join, too.",
     },
     {
       q: "How do points work?",
       a: "Earn points by hosting or doing walks. Spend points when you need care. Track your balance in your profile.",
-    },
-    {
-      q: "Is insurance required?",
-      a: "It’s optional—add it per swap for extra peace of mind.",
     },
     {
       q: "Is it only dogs?",
