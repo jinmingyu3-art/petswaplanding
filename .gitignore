@@ -40,7 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Photos of members, until each person has agreed. See app/home/memberPhotos.ts
-/public/images/home/members/
 # A headline font we have no licence for
 /public/fonts/ibrand.ttf

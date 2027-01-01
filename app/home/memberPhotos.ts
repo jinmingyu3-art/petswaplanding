@@ -4,12 +4,12 @@ import { join } from "node:path";
 /*
   The photos of members on the homepage.
 
-  A photo is shown only when its file is in public/images/home/members, and
-  that folder is gitignored. This repository is public, so committing a photo
-  publishes it, and it stays in the history after it is deleted. Julia confirmed
-  on 29 December that the owners of these agreed to be on the website. To show
-  them, take the folder out of .gitignore and commit the files. To take
-  somebody down, delete their file.
+  Julia confirmed on 29 December that the owners of these agreed to be on the
+  website. This repository is public, so add a photo only once its owner has
+  agreed: it stays in the history after it is deleted.
+
+  To take somebody down, delete their file. A photo that is not there is not
+  shown.
 
   This list is public too, so a description never names a member.
 
