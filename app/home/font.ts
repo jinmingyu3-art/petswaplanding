@@ -1,15 +1,11 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
+import { Nunito } from "next/font/google";
 
 /*
-  Ibrand, the headline font in Julia's design.
+  Julia's homepage font since 29 December. Free for business use, under the
+  Open Font License. A custom one in the style of Ibrand, which we had no
+  licence for, is being made.
 
-  Its file says it is by Alfin Weniardi and restricts embedding, and nobody
-  has confirmed we hold a web licence, so public/fonts/ibrand.ttf is
-  gitignored and headlines fall back to the system font without it. Once the
-  licence is confirmed, take it out of .gitignore and commit it.
+  next/font puts the file on our own site when it builds, so a visitor's
+  browser never asks Google for it.
 */
-export function headlineFontCss(): string | null {
-  if (!existsSync(join(process.cwd(), "public", "fonts", "ibrand.ttf"))) return null;
-  return '@font-face{font-family:"Ibrand";src:url("/fonts/ibrand.ttf") format("truetype");font-weight:400 700;font-display:swap}';
-}
+export const nunito = Nunito({ subsets: ["latin"], display: "swap", variable: "--font-nunito" });

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import "./home/home.css";
-import { headlineFontCss } from "./home/font";
+import { nunito } from "./home/font";
 import HomeEffects from "./home/HomeEffects";
 import HomeFooter from "./home/HomeFooter";
 import { PlayIcon } from "./home/icons";
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 const GROUPS: [name: string, href: string][] = [
-  ["Nextdoor", "https://nextdoor.com/g/2reihzi/"],
+  ["Nextdoor", "https://nextdoor.com/g/2reim8hzi/"],
   ["Los Angeles", "https://www.facebook.com/groups/1357795395706714"],
   ["Hawaii", "https://www.facebook.com/groups/1433651681628988"],
   ["San Diego", "https://www.facebook.com/groups/768524882978657"],
@@ -45,7 +45,6 @@ function AndroidButton() {
 export default function Page() {
   const hero = heroPhoto();
   const wall = wallPhotos();
-  const fontCss = headlineFontCss();
 
   const screens = [
     {
@@ -87,8 +86,7 @@ export default function Page() {
   ];
 
   return (
-    <div className="tps-home">
-      {fontCss && <style dangerouslySetInnerHTML={{ __html: fontCss }} />}
+    <div className={`tps-home ${nunito.variable}`}>
       <HomeEffects />
       <NotifyProvider>
     <header className="topbar">
@@ -238,7 +236,7 @@ export default function Page() {
           <div className="comm-grid" data-reveal>
             {wall.length > 0 && (
               <div className="family-wall">
-                {wall.map((p) => <Image key={p.src} src={p.src} alt={p.alt} width={400} height={400} sizes="(min-width: 760px) 116px, 20vw" />)}
+                {wall.map((p) => <Image key={p.src} src={p.src} alt={p.alt} width={400} height={400} sizes="(min-width: 560px) 150px, 33vw" style={p.position ? { objectPosition: p.position } : undefined} />)}
               </div>
             )}
             <div className="comm-text">

@@ -42,5 +42,5 @@ next-env.d.ts
 
 # Photos of members, until each person has agreed. See app/home/memberPhotos.ts
 /public/images/home/members/
-# The headline font, until its licence is confirmed. See app/home/font.ts
+# A headline font we have no licence for
 /public/fonts/ibrand.ttf
